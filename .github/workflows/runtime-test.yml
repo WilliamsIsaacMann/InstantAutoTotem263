@@ -20,11 +20,17 @@ jobs:
           - { variant: 1.21.1-neoforge,  mc: '1.21.1',  loader: neoforge, mrt: neoforge, java: '21', gradle: '9.2.1',  api: none,      mode: vanilla,   control: positive }
           - { variant: 1.21.4-fabric,    mc: '1.21.4',  loader: fabric,   mrt: fabric,   java: '21', gradle: '9.5.0',  api: 0.119.4,  mode: vanilla,   control: positive }
           - { variant: 1.21.4-neoforge,  mc: '1.21.4',  loader: neoforge, mrt: neoforge, java: '21', gradle: '9.2.1',  api: none,      mode: vanilla,   control: positive }
+          - { variant: 1.21.4-forge,     mc: '1.21.4',  loader: forge,    mrt: forge,    java: '21', gradle: '8.14.5', api: none,      mode: vanilla,   control: positive }
           - { variant: 1.21.8-fabric,    mc: '1.21.8',  loader: fabric,   mrt: fabric,   java: '21', gradle: '9.5.0',  api: 0.134.0,  mode: vanilla,   control: positive }
           - { variant: 1.21.8-neoforge,  mc: '1.21.8',  loader: neoforge, mrt: neoforge, java: '21', gradle: '9.2.1',  api: none,      mode: vanilla,   control: positive }
+          - { variant: 1.21.8-forge,     mc: '1.21.8',  loader: forge,    mrt: forge,    java: '21', gradle: '8.14.5', api: none,      mode: vanilla,   control: positive }
           - { variant: 1.21.11-fabric,   mc: '1.21.11', loader: fabric,   mrt: fabric,   java: '21', gradle: '9.5.0',  api: 0.141.4,  mode: vanilla,   control: positive }
           - { variant: 1.21.11-neoforge, mc: '1.21.11', loader: neoforge, mrt: neoforge, java: '21', gradle: '9.2.1',  api: none,      mode: vanilla,   control: positive }
+          - { variant: 1.21.11-forge,    mc: '1.21.11', loader: forge,    mrt: forge,    java: '21', gradle: '8.14.5', api: none,      mode: vanilla,   control: positive }
           - { variant: 26.3-fabric,      mc: '26.3',    loader: fabric,   mrt: fabric,   java: '25', gradle: '9.8.2',  api: 0.165.0,  mode: vanilla,   control: positive }
+          - { variant: 26.1.2-fabric,    mc: '26.1.2',  loader: fabric,   mrt: fabric,   java: '25', gradle: '9.8.2',  api: 0.153.0,  mode: vanilla,   control: positive }
+          - { variant: 26.1.2-forge,     mc: '26.1.2',  loader: forge,    mrt: forge,    java: '25', gradle: '9.7.1',  api: none,      mode: vanilla,   control: positive }
+          - { variant: 26.1.2-neoforge,  mc: '26.1.2',  loader: neoforge, mrt: neoforge, java: '25', gradle: '9.2.1',  api: none,      mode: vanilla,   control: positive }
           - { variant: 26.3-forge,       mc: '26.3',    loader: forge,    mrt: forge,    java: '25', gradle: '9.7.1',  api: none,      mode: vanilla,   control: positive }
           - { variant: 26.3-neoforge,    mc: '26.3',    loader: neoforge, mrt: neoforge, java: '25', gradle: '9.2.1',  api: none,      mode: vanilla,   control: positive }
           # Negative controls: vanilla launch without the mod must NOT emit the marker.

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "instantautototem263",
+  "version": "${version}",
+  "name": "Instant Auto Totem",
+  "description": "Instantly moves a Totem of Undying into your offhand when you are low on health. Unofficial modern port by Itamio.",
+  "authors": ["Itamio"],
+  "contact": {"homepage": "https://github.com/FrameFlags/InstantAutoTotem263", "sources": "https://github.com/FrameFlags/InstantAutoTotem263", "issues": "https://github.com/FrameFlags/InstantAutoTotem263/issues"},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {"main": ["itamio.instantautototem.InstantAutoTotemMod"]},
+  "depends": {"fabricloader": ">=0.19.3", "fabric-api": "*", "minecraft": "~26.1.2", "java": ">=25"}
+}

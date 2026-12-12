@@ -9,6 +9,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write
     strategy:
       fail-fast: false
       matrix:
@@ -20,11 +22,17 @@ jobs:
           - { variant: 1.21.1-neoforge, java: '21', gradle: '9.2.1',  artifact: instantautototem-1.21.1-neoforge }
           - { variant: 1.21.4-fabric,   java: '21', gradle: '9.5.0',  artifact: instantautototem-1.21.4-fabric }
           - { variant: 1.21.4-neoforge, java: '21', gradle: '9.2.1',  artifact: instantautototem-1.21.4-neoforge }
+          - { variant: 1.21.4-forge,     java: '21', gradle: '8.14.5', artifact: instantautototem-1.21.4-forge }
           - { variant: 1.21.8-fabric,   java: '21', gradle: '9.5.0',  artifact: instantautototem-1.21.8-fabric }
           - { variant: 1.21.8-neoforge, java: '21', gradle: '9.2.1',  artifact: instantautototem-1.21.8-neoforge }
+          - { variant: 1.21.8-forge,     java: '21', gradle: '8.14.5', artifact: instantautototem-1.21.8-forge }
           - { variant: 1.21.11-fabric,  java: '21', gradle: '9.5.0',  artifact: instantautototem-1.21.11-fabric }
           - { variant: 1.21.11-neoforge,java: '21', gradle: '9.2.1',  artifact: instantautototem-1.21.11-neoforge }
+          - { variant: 1.21.11-forge,    java: '21', gradle: '8.14.5', artifact: instantautototem-1.21.11-forge }
           - { variant: 26.3-fabric,     java: '25', gradle: '9.8.2',  artifact: instantautototem-26.3-fabric }
+          - { variant: 26.1.2-fabric,    java: '25', gradle: '9.8.2',  artifact: instantautototem-26.1.2-fabric }
+          - { variant: 26.1.2-forge,     java: '25', gradle: '9.7.1',  artifact: instantautototem-26.1.2-forge }
+          - { variant: 26.1.2-neoforge,  java: '25', gradle: '9.2.1',  artifact: instantautototem-26.1.2-neoforge }
           - { variant: 26.3-forge,      java: '25', gradle: '9.7.1',  artifact: instantautototem-26.3-forge }
           - { variant: 26.3-neoforge,   java: '25', gradle: '9.2.1',  artifact: instantautototem-26.3-neoforge }
     steps:
@@ -53,9 +61,36 @@ jobs:
           grep -q '<testsuite' "${{ matrix.variant }}"/build/test-results/test/*.xml
           echo "JUnit results:"
           grep -h '<testsuite' "${{ matrix.variant }}"/build/test-results/test/*.xml | head -5
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: iat-build-${{ matrix.variant }}
-          path: ${{ matrix.variant }}/build/libs/*.jar
-          if-no-files-found: warn
+      # Replaces actions/upload-artifact (Actions artifact storage quota).
+      # JARs are committed to the long-lived `ci-jars` branch, one directory
+      # per workflow run, so they stay downloadable for CurseForge uploads.
+      - name: Store JARs in the repository (ci-jars branch)
+        if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.run_id }}
+          ARTIFACT: instantautototem-${{ matrix.variant }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          jars=(${{ matrix.variant }}/build/libs/*.jar)
+          staged=()
+          for jar in "${jars[@]}"; do
+            case "$jar" in *-sources.jar) ;; *) staged+=("$jar");; esac
+          done
+          if [ ${#staged[@]} -eq 0 ]; then echo "No JARs produced"; exit 1; fi
+          mkdir -p /tmp/iat-jars && cp "${staged[@]}" /tmp/iat-jars/
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5 6; do
+            cd "$GITHUB_WORKSPACE"; rm -rf /tmp/jar-push
+            if git clone --depth 1 --branch ci-jars "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/jar-push 2>/dev/null; then cd /tmp/jar-push; else
+              git clone --depth 1 "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/jar-push; cd /tmp/jar-push; git checkout --orphan ci-jars; git rm -rf . >/dev/null 2>&1 || true; fi
+            mkdir -p "artifacts/${RUN_ID}/${ARTIFACT}"; cp /tmp/iat-jars/*.jar "artifacts/${RUN_ID}/${ARTIFACT}/"
+            git add "artifacts/${RUN_ID}"
+            if git diff --cached --quiet; then echo "Nothing new to commit"; exit 0; fi
+            git commit -m "ci: JARs for run ${RUN_ID} - ${ARTIFACT}"
+            if git push origin ci-jars; then echo "Stored JARs on ci-jars (attempt ${attempt})"; exit 0; fi
+            sleep $((attempt * 3))
+          done
+          echo "Could not push JARs after retries"; exit 1

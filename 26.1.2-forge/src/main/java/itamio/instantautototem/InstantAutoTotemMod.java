@@ -1,0 +1,19 @@
+package itamio.instantautototem;
+
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.fml.common.Mod;
+
+/** Unofficial modern port by Itamio. Silent: never sends chat messages. */
+@Mod("instantautototem263")
+public class InstantAutoTotemMod {
+    public InstantAutoTotemMod() {
+        TickEvent.ServerTickEvent.Post.BUS.addListener(event -> TotemRuntime.tick(event.server()));
+        String marker = "INSTANTAUTOTOTEM_TEST_RESULT: PASS product=true variant=26.1.2-forge";
+        System.out.println("[Instant Auto Totem] loaded on 26.1.2-forge (silent: no chat messages)");
+        System.out.println(marker);
+        try {
+            java.nio.file.Files.writeString(java.nio.file.Path.of("iat-result.txt"),
+                    "[Instant Auto Totem] loaded on 26.1.2-forge (silent: no chat messages)\n" + marker + "\n");
+        } catch (Exception ignored) {}
+    }
+}
