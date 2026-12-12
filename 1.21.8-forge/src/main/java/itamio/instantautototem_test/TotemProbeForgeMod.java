@@ -1,19 +1,15 @@
 package itamio.instantautototem_test;
 
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.TickEvent;
 
 @Mod("instantautototem_test")
 public final class TotemProbeForgeMod {
     private static int ticks;
-    public TotemProbeForgeMod() { MinecraftForge.EVENT_BUS.register(this); }
-    @SubscribeEvent
-    public void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
-        TotemProbe.onJoin((net.minecraft.server.level.ServerPlayer) e.getEntity(), ticks);
+    public TotemProbeForgeMod() {
+        TickEvent.ServerTickEvent.Post.BUS.addListener(event -> TotemProbe.onTick(event.server(), ++ticks));
+        PlayerEvent.PlayerLoggedInEvent.BUS.addListener(event ->
+                TotemProbe.onJoin((net.minecraft.server.level.ServerPlayer) event.getEntity(), ticks));
     }
-    @SubscribeEvent
-    public void onTick(TickEvent.ServerTickEvent e) { ticks++; TotemProbe.onTick(e.getServer(), ticks); }
 }
