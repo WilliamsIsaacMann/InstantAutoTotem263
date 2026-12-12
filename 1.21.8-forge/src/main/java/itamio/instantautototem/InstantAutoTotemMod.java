@@ -7,7 +7,7 @@ import net.minecraftforge.fml.common.Mod;
 @Mod("instantautototem263")
 public class InstantAutoTotemMod {
     public InstantAutoTotemMod() {
-        TickEvent.ServerTickEvent.Post.BUS.addListener(event -> TotemRuntime.tick(event.server()));
+        TickEvent.ServerTickEvent.Post.BUS.addListener(event -> TotemRuntime.tick(event.getServer()));
         String marker = "INSTANTAUTOTOTEM_TEST_RESULT: PASS product=true variant=1.21.8-forge";
         System.out.println("[Instant Auto Totem] loaded on 1.21.8-forge (silent: no chat messages)");
         System.out.println(marker);

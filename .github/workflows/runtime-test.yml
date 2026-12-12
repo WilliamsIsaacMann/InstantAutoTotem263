@@ -60,6 +60,9 @@ jobs:
           cp "${{ matrix.variant }}"/build/libs/instantautototem-${{ matrix.variant }}-1.0.0.jar run/mods/
           cp "${{ matrix.variant }}"/build/libs/instantautototem-testmod-${{ matrix.variant }}-1.0.0.jar run/mods/
           ls -la run/mods
+      - name: Refresh apt index (stale runner index causes 404s in the runtime-test setup)
+        run: sudo apt-get update
+
       - name: Launch Minecraft ${{ matrix.mc }} (${{ matrix.loader }})
         uses: headlesshq/mc-runtime-test@5.0.0
         with:

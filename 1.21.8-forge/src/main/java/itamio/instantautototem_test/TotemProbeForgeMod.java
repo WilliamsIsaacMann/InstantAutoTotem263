@@ -8,7 +8,7 @@ import net.minecraftforge.event.TickEvent;
 public final class TotemProbeForgeMod {
     private static int ticks;
     public TotemProbeForgeMod() {
-        TickEvent.ServerTickEvent.Post.BUS.addListener(event -> TotemProbe.onTick(event.server(), ++ticks));
+        TickEvent.ServerTickEvent.Post.BUS.addListener(event -> TotemProbe.onTick(event.getServer(), ++ticks));
         PlayerEvent.PlayerLoggedInEvent.BUS.addListener(event ->
                 TotemProbe.onJoin((net.minecraft.server.level.ServerPlayer) event.getEntity(), ticks));
     }
