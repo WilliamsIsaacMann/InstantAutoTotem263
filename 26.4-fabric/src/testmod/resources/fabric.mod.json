@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"instantautototem_test","version":"1.0.0","name":"Instant Auto Totem in-game probe (test only)","description":"CI-only test harness; never published.","authors":["FrameFlags tests"],"license":"MIT","environment":"*","entrypoints":{"main":["itamio.instantautototem_test.TotemProbeMod"]},"depends":{"fabricloader":"*","minecraft":"*","fabric-api":"*"}}

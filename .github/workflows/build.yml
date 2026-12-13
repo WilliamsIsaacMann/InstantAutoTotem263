@@ -13,6 +13,7 @@ jobs:
       contents: write
     strategy:
       fail-fast: false
+      max-parallel: 8
       matrix:
         include:
           - { variant: 1.20.1-fabric,   java: '21', gradle: '9.5.1',  artifact: instantautototem-1.20.1-fabric }
@@ -35,6 +36,10 @@ jobs:
           - { variant: 26.1.2-neoforge,  java: '25', gradle: '9.2.1',  artifact: instantautototem-26.1.2-neoforge }
           - { variant: 26.3-forge,      java: '25', gradle: '9.7.1',  artifact: instantautototem-26.3-forge }
           - { variant: 26.3-neoforge,   java: '25', gradle: '9.2.1',  artifact: instantautototem-26.3-neoforge }
+          - { variant: 26.4-fabric,     java: '25', gradle: '9.9.0',  artifact: instantautototem-26.4-fabric }
+          - { variant: 26.4-forge,      java: '25', gradle: '9.7.1',  artifact: instantautototem-26.4-forge }
+          - { variant: 26.4-neoforge,   java: '25', gradle: '9.2.1',  artifact: instantautototem-26.4-neoforge }
+          - { variant: 1.12.2-forge,    java: '8',  gradle: '4.10.3', artifact: instantautototem-1.12.2-forge }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v5
@@ -43,8 +48,24 @@ jobs:
           java-version: ${{ matrix.java }}
       - uses: gradle/actions/setup-gradle@v4
         with:
-          cache-disabled: true
+          cache-read-only: false
           gradle-version: ${{ matrix.gradle }}
+      - name: Prefer the non-rate-limited Maven Central mirror
+        run: |
+          mkdir -p "$HOME/.gradle"
+          cat > "$HOME/.gradle/init.gradle" <<'EOF'
+          def mirror = 'https://maven-central.storage-download.googleapis.com/maven2'
+          if (org.gradle.util.GradleVersion.current() >= org.gradle.util.GradleVersion.version('6.0')) {
+              beforeSettings { settings ->
+                  settings.pluginManagement.repositories.maven { name = 'MavenCentralMirror'; url = mirror }
+              }
+          }
+          allprojects { p ->
+              p.buildscript.repositories.maven { name = 'MavenCentralMirror'; url = mirror }
+              p.repositories.maven { name = 'MavenCentralMirror'; url = mirror }
+          }
+          EOF
+
       - name: Clear NeoForm cache
         if: contains(matrix.variant, 'neoforge')
         run: rm -rf "${{ matrix.variant }}/build/tmp/.cache"

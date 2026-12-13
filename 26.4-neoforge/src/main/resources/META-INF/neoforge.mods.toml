@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+displayTest="IGNORE_SERVER_VERSION"
+
+[[mods]]
+modId="instantautototem263"
+version="1.0.0"
+displayName="Instant Auto Totem"
+authors="Itamio"
+description="""
+Instantly moves a Totem of Undying into your offhand when you are low on health. Unofficial modern port by Itamio.
+"""
+
+[[dependencies.instantautototem263]]
+modId="neoforge"
+mandatory=true
+versionRange="[1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.instantautototem263]]
+modId="minecraft"
+mandatory=true
+versionRange="[26.4,26.5)"
+ordering="NONE"
+side="BOTH"
