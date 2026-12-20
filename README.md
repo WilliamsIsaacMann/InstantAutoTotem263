@@ -7,10 +7,11 @@ messages; it writes one initialization line to the log and a single CI marker fi
 All building, testing, and launcher verification happens on **GitHub Actions**.
 Nothing is compiled or tested locally.
 
-## Variant matrix (20)
+## Variant matrix (24)
 
 | Version | Fabric | Forge | NeoForge |
 |---|---|---|---|
+| 1.12.2 | — | ✓ | — (loader did not exist) |
 | 1.20.1 | ✓ | ✓ | — (loader did not exist) |
 | 1.21.1 | ✓ | ✓ | ✓ |
 | 1.21.4 | ✓ | ✓ | ✓ |
@@ -18,13 +19,14 @@ Nothing is compiled or tested locally.
 | 1.21.11 | ✓ | ✓ | ✓ |
 | 26.1.2 | ✓ | ✓ | ✓ |
 | 26.3 | ✓ | ✓ | ✓ |
+| 26.4 | ✓ | ✓ | ✓ |
 
 ## Workflows
 
-- `build.yml` — 20 matrix legs. Each compiles the variant, runs the JUnit
+- `build.yml` — 24 matrix legs. Each compiles the variant, runs the JUnit
   `AutoTotemLogicTest` suite, verifies a non-empty mod JAR, and uploads the JAR
   plus test results.
-- `runtime-test.yml` — 20 positive launcher legs plus 3 vanilla negative
+- `runtime-test.yml` — 24 positive launcher legs plus 3 vanilla negative
   controls. Each positive leg boots the real Minecraft version/loader headlessly
   with the mod installed and asserts:
   - exactly one `INSTANTAUTOTOTEM_TEST_RESULT: PASS ...` marker,
